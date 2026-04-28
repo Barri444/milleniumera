@@ -1,0 +1,90 @@
+direction: down
+
+vars: {
+  d_bg: "#0b0b0e"
+  d_panel: "#141419"
+  d_panel2: "#1b1b22"
+  d_text: "#f4f1ea"
+  d_muted: "#b8b2a7"
+  d_accent: "#d2a96a"
+  d_line: "#3b342c"
+}
+
+classes: {
+  title: {
+    style: {
+      fill: ${d_bg}
+      stroke: ${d_accent}
+      font-color: ${d_text}
+      bold: true
+      shadow: true
+    }
+  }
+  step: {
+    style: {
+      fill: ${d_panel}
+      stroke: ${d_line}
+      font-color: ${d_text}
+      shadow: true
+    }
+  }
+  note: {
+    style: {
+      fill: ${d_panel2}
+      stroke: ${d_accent}
+      font-color: ${d_muted}
+    }
+  }
+  folder: {
+    style: {
+      fill: ${d_panel}
+      stroke: ${d_accent}
+      font-color: ${d_text}
+      shadow: true
+    }
+  }
+}
+
+app: "MILLENIUMERA\nКак загружать файлы на сайт"
+app.class: title
+
+step1: "1. Выберите раздел\nНапример: 01 Старт, 02 Открытие, 03 Операционное управление"
+step1.class: step
+
+step2: "2. Подготовьте файл\nPDF / DOCX / XLSX / ZIP\nПереименуйте понятно: 01_Брендбук_MILLENIUMERA.pdf"
+step2.class: step
+
+step3: "3. Загрузите файл\nЧерез панель управления сайта\nили передайте файл для добавления в раздел"
+step3.class: step
+
+step4: "4. Привяжите к карточке\nДобавьте название кнопки: Открыть PDF / Скачать чек-лист"
+step4.class: step
+
+step5: "5. Проверьте итог\nДокумент открывается в нужной папке\nи франчайзи понимает, когда его использовать"
+step5.class: step
+
+folders: "Куда распределять файлы"
+folders.class: note
+
+f1: "01\nВаш старт и бренд-платформа"
+f1.class: folder
+f2: "02\nВаше открытие филиала"
+f2.class: folder
+f3: "03\nВаше операционное управление"
+f3.class: folder
+f4: "04\nВаш маркетинг и продажи"
+f4.class: folder
+f5: "05\nВаш продукт, команда и развитие"
+f5.class: folder
+
+hint: "Лучший формат для сайта:\nназвание документа + короткое описание + кнопка Открыть/Скачать"
+hint.class: note
+
+app -> step1 -> step2 -> step3 -> step4 -> step5
+step3 -> folders
+folders -> f1
+folders -> f2
+folders -> f3
+folders -> f4
+folders -> f5
+step5 -> hint
